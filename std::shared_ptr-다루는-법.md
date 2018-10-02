@@ -22,7 +22,7 @@ shared_ptr의 Reference Count 증감연산은 위에서 보는 것처럼 스레�
 
 하지만 shared_ptr 자체는 멀티 스레드로부터 보호받지 못한다.
 
-다시말해 shared_ptr가 가리키는 객체는 동시에 못바꾸더라도, shared_ptr라는 포인터 자체를 여러 스레드에서 동시에 바꾸려고 하면
+다시말해 shared_ptr가 가리키는 객체는 스레드 안전하지만, shared_ptr라는 포인터 자체를 여러 스레드에서 동시에 바꾸려고 하면
 망한다는 소리다.
 
 ```cpp
