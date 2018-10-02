@@ -26,62 +26,27 @@ shared_ptr의 Reference Count 증감연산은 위에서 보는 것처럼 스레�
 망한다는 소리다.
 
 ```cpp
-std::shared_ptr<int> g_ptr;
+shared_ptr<myClass> global = make_shared<myClass>();
+...
 
-void thread1()
-{
-	while(true)
-	{
-		std::shared_ptr<int> temp;
-		temp = g_ptr;
-		if (1 != *temp) std::cout << "error" << '\n';
-	}
-}
+//In thread 1
+shared_ptr<myClass> private = global;
+...
 
-int main()
-{
-	g_ptr = std::make_shared<int>(1);
-	std::thread th{ thread1 };
-
-	while(true)
-	{
-		auto local_ptr = std::make_shared<int>(1);
-		g_ptr = local_ptr;
-	}
-
-	return 0;
-}
+//In thread 2
+global = make_shared<myClass>();
 ```
 
-메인스레드와 thread1에서 g_ptr를 서로 바꾸려고 들고 있다. 이러면 조진다.
+두 스레드에서 global에 접근하고있다. 이러면 조진다.
 결과는 error, crash
 
 ```cpp
-std::shared_ptr<int> g_ptr;
+//In thread 1
+shared_ptr<myClass> private = atomic_load(&global);
+...
 
-void thread1()
-{
-	while(true)
-	{
-		std::shared_ptr<int> temp;
-		temp = std::atomic_load(&g_ptr);
-		if (1 != *temp) std::cout << "error" << '\n';
-	}
-}
-
-int main()
-{
-	g_ptr = std::make_shared<int>(1);
-	std::thread th{ thread1 };
-
-	while(true)
-	{
-		auto local_ptr = std::make_shared<int>(1);
-		std::atomic_exchange(&g_ptr, local_ptr);
-	}
-
-	return 0;
-}
+//In thread 2
+atomic_store(&global, make_shared<myClass>());
 ```
 
 atomic 연산을 쓰면 괜찮음.
