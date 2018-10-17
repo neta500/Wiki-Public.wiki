@@ -13,7 +13,7 @@
 
 - insert : push_back O(1), insert(iter, value) O(n)
 - delete : O(n)
-- search : binary search - O(1) ~ O(logn)
+- search : binary search - O(1) ~ O(logn), 정렬이 안되있을 경우 O(n)
 - sort   : quick sort - O(nlogn) 사용 가능
 
 ### std::list
