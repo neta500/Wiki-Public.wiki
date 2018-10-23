@@ -1,4 +1,4 @@
-auto, auto&, auto&&
+auto, auto&, auto&&, auto*
 
 constexpr auto
 
