@@ -27,7 +27,7 @@ template만 말하는게 아니라 generic algorithm도 그러하다.
 
 **7. Exception Safety**
 
-단순히 예외를 throw, catch 하는게 아니라 기본 보장, 강력한 보장, RAII, noexcept에 대해 제대로 알자.
+단순히 예외를 throw, catch 하는게 아니라 기본 보장, 강력한 보장, RAII, noexcept에 대해 제대로 알아야 한다.
 
 **8. Documentation matter**
 
