@@ -129,6 +129,7 @@ all practical implementations of std::unordered_set (or unordered_map) undoubted
   결국 find가 더 빠른 map이다. 
 
 **왜 빠른가?**
+
 boost::flat_map은 원소를 저장할 때 sorted vector(정렬된 vector) 형식으로 저장하기 때문이다.
 sorted vector는 원소를 find를 하는데 binary search를 사용할 수 있다.(sorted + random access 가능이니까)
 binary search는 시간복잡도가 O(1) ~ O(logn)이다.
@@ -136,6 +137,7 @@ binary search는 시간복잡도가 O(1) ~ O(logn)이다.
 이 때문에 boost::flat_map의 find 속도가 빠른 것이다.
 
 **단점**
+
 find를 빠르게 한 대신, insert, delete 속도를 잃었다. sorted vector는 결국 vector. vector는 insert, delete 비용이
 O(n)이다. 반면 map의 insert, delete 비용은 O(logn). 삽입/삭제를 버리고 검색을 취하겠다는 마인드.
 boost 홈페이지에는 어디에 삽입되는가에 따라 complexity가 다르다고 나와있다.
