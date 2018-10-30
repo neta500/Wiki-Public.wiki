@@ -76,6 +76,10 @@ all practical implementations of std::unordered_set (or unordered_map) undoubted
 
 요약 : collision chaining을 사용한다.
 
+체이닝은 오버플로우 문제를 해시테이블의 구조변경을 통해 연결리스트로 해결하는 방법이다. 즉, 각 버킷에 
+고정된 슬롯을 할당하는 것이 아니라 각 버킷에, 삽입과 삭제가 용이한 연결리스트를 할당한다. 버킷 내에서는 
+원하는 항목을 찾을때 연결리스트를 순차 탐색하면 된다. 
+
 ## std::set
 **1. 설명**
 - 정렬된 자료구조인데 value를 key처럼 쓴다.
@@ -135,6 +139,8 @@ sorted vector는 원소를 find를 하는데 binary search를 사용할 수 있�
 binary search는 시간복잡도가 O(1) ~ O(logn)이다.
 기존의 map은 red black tree 구조이고, red black tree는 원소를 find하는데 tree의 depth에 비례해서 O(logn)이다.
 이 때문에 boost::flat_map의 find 속도가 빠른 것이다.
+
+그리고 메모리 사용 공간복잡도 면에서도 vector가 map보다 우수하다.
 
 **단점**
 
