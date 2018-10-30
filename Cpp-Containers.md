@@ -71,6 +71,7 @@ reference : http://www.cs.gettysburg.edu/~ilinkin/courses/Fall-2012/cs216/notes/
 - search : O(1) ~ O(n)
 
 **Hash Collision Handling?**
+
 all practical implementations of std::unordered_set (or unordered_map) undoubtedly use collision chaining. While it might be (just barely) possible to meet the requirements using linear probing or double hashing, such an implementation seems to lose a great deal and gain nearly nothing in return.
 
 요약 : collision chaining을 사용한다.
