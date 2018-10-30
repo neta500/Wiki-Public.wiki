@@ -136,7 +136,7 @@ binary search는 시간복잡도가 O(1) ~ O(logn)이다.
 find를 빠르게 한 대신, insert, delete 속도를 잃었다. sorted vector는 결국 vector. vector는 insert, delete 비용이
 O(n)이다. 반면 map의 insert, delete 비용은 O(logn). 삽입/삭제를 버리고 검색을 취하겠다는 마인드.
 boost 홈페이지에는 어디에 삽입되는가에 따라 complexity가 다르다고 나와있다.
-access는 왜 logn이지..
+access는 왜 O(logn)이지.. sorted vector라면 O(n)이 맞는데
 
 **2. 성능**
 - access : O(logn)
