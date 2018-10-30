@@ -130,7 +130,7 @@ all practical implementations of std::unordered_set (or unordered_map) undoubted
 - map인데 boost 설명에는 fast retrieval of values of another type T based on the keys
   결국 find가 더 빠른 map이다. 
 
-**왜 빠른가?**
+**왜 find가 빠른가?**
 
 boost::flat_map은 원소를 저장할 때 sorted vector(정렬된 vector) 형식으로 저장하기 때문이다.
 sorted vector는 원소를 find를 하는데 binary search를 사용할 수 있다.(sorted + random access 가능이니까)
