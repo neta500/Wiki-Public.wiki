@@ -6,13 +6,38 @@ https://msdn.microsoft.com/en-us/library/hh279653.aspx?f=255&MSPPError=-21472173
 
 https://msdn.microsoft.com/en-us/library/hh279678.aspx?f=255&MSPPError=-2147217396
 
-### No-fail Guarantee
+**Effective C++ item 29: Strive For Exception-safe Code**
 
-### Strong Exception Guarantee
+## Exception Safety in cpp
+예외 안전성을 확보하는 작업은 프로그램의 죽기살기가 달렸기 때문에 매우 중요하다. 
 
-### Basic Exception Guarantee
+예외 안전성을 가졌다는 것은, 예외가 발생했을 때 다음과 같이 작동해야 한다.
+* 자원이 새도록 만들지 않는다. (feat. RAII)
+* 자료구조가 더럽혀지지 않는다.
 
-### RAII (Resource Acquisition is Initialization)
+예외 안전을 보장하는 방법은 단계에 따라 나눌 수 있는데 아래와 같다.
+예외에 안전한 함수는 아래 세 가지 방법 중 하나를 제공해야 한다.
+
+## No-fail(No-throw) Guarantee
+
+예외를 던지지 않겠다는 보장이다. c++의 기본 제공 타입(int, 포인터 연산 등)에 대한 연산은 예외를 던지지 않게 되어있다.
+아래의 Strong, Basic Exception Guarantee는 객체의 소멸자가 noexcept라는 가정을 하고 보장하는 것이다.
+
+## Strong Exception Guarantee
+
+강력한 보장은 예외가 발생해도 프로그램에 전혀 영향을 주지 않는다는 보장이다. db transaction의 commit과 rollback과 같이,
+함수 호출이 실패해서 예외가 발생해도, 함수 호출이 없었던 것처럼 프로그램이 동작해야 한다는 것이다.
+간단하게, 강력한 보장을 제공하는 함수는 프로그램의 상태를 두가지로 제한할 수 있다.
+함수가 성공적으로 실행을 마친 후의 상태(commit), 혹은 함수가 호출될 때의 상태(rollback).
+
+## Basic Exception Guarantee
+
+기본 보장은 예외가 발생했을 때, 프로그램에 관련된 모든 것들(객체, 자료구조 등등)을 '유효한' 상태로 유지하겠다는 보장이다.
+유효한 상태란, '쓸 수 있는' 상태일 뿐이고, 객체의 내부 구조는 사용자 입장에서 모른다는 것이다. 그래서
+변한 객체를 쓸 수는 있지만 제대로 동작한다는 보장은 없다. (알아내려면 객체 상태를 알려주는 함수를 호출하던가)
+요약하면, 기본 보장은 예외가 발생해도 프로그램은 동작하지만 제대로 동작한다는 보장은 아니다.
+
+## RAII (Resource Acquisition is Initialization)
 
 직역하면 리소스의 획득은 초기화이다. 인데 무슨 말이냐하면 자원 관리는 객체의 생명과 연결되어있다는 것이다.
 자원의 획득은 객체가 생성될 때(특히 초기화 과정에서), 자원의 회수는 객체가 소멸될 때(특히 스코프를 벗어날 때)
@@ -81,6 +106,6 @@ void SafeFunction()
 스마트 포인터를 이용해서 객체를 생성했다. 스마트 포인터는 포인터의 생명주기가 다하면 자동으로 할당된
 객체를 해제해주기 때문에 memory leak을 유발하지 않고, 코드도 깔끔하다.
 
-### noexcept
+## noexcept
 
-### stack unwinding
+## stack unwinding
