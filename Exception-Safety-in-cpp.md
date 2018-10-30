@@ -1,6 +1,10 @@
-### 기본 보장(Basic exception guarantee)
+reference : https://msdn.microsoft.com/en-us/library/hh279653.aspx?f=255&MSPPError=-2147217396
 
-### 강한 보장(Strong exception guarantee)
+### No-fail Guarantee
+
+### Basic Exception Guarantee
+
+### Strong Exception Guarantee
 
 ### RAII
 
