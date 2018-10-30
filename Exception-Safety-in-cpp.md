@@ -2,9 +2,9 @@ reference : https://msdn.microsoft.com/en-us/library/hh279653.aspx?f=255&MSPPErr
 
 ### No-fail Guarantee
 
-### Basic Exception Guarantee
-
 ### Strong Exception Guarantee
+
+### Basic Exception Guarantee
 
 ### RAII
 
