@@ -108,4 +108,7 @@ void SafeFunction()
 
 ## noexcept
 
+이 함수는 예외를 던지지 않는다. 를 표시.
+std::move_if_noexcept()처럼 함수가 예외를 던지지 않을 경우에만 move를 하는 함수도 있다.
+
 ## stack unwinding
