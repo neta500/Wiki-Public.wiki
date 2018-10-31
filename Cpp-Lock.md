@@ -49,12 +49,91 @@ void increment()
 ## CriticalSection
 
 **1. 설명**
+
+유저 레벨 동기화 객체. mutex보다 빠른 대신 프로세스 내에서의 동기화만 가능.
+
+CRITICAL_SECTION 구조체는 윈도우에서 <winnt.h> 에 정의되어있다.
+
+```cpp
+typedef struct _RTL_CRITICAL_SECTION {
+    PRTL_CRITICAL_SECTION_DEBUG DebugInfo;
+
+    //
+    //  The following three fields control entering and exiting the critical
+    //  section for the resource
+    //
+
+    LONG LockCount;
+    LONG RecursionCount;
+    HANDLE OwningThread;        // from the thread's ClientId->UniqueThread
+    HANDLE LockSemaphore;
+    ULONG_PTR SpinCount;        // force size on 64-bit systems when packed
+} RTL_CRITICAL_SECTION, *PRTL_CRITICAL_SECTION;
+```
+
 **2. 사용**
 
-## RWLock
+```cpp
+CRITICAL_SECTION criticalSection;
+
+InitializeCriticalSection(&criticalSection); // init
+
+EnterCriticalSection(&criticalSection); // Enter
+
+// DoSomething
+
+LeaveCriticalSection(&criticalSection); // Leave
+
+DeleteCriticalSection(&criticalSection); // delete
+```
+
+**Spin lock**
+
+InitializeCriticalSectionAndSpinCount(lock, count) 함수를 이용해서 스핀락을 걸 수 있다.
+
+일단 스핀락에 대해서 알아보자.
+
+원래 스레드가 락을 획득하지 못하면 스레드는 Running 상태에서 Blocking(혹은 Waiting, 대기) 상태로 변경될 것이다.
+스레드가 Blocking 상태가 된다는 것은 Context Switching이 발생한다는 것이고, 이는 성능 저하를 유발한다.
+
+또 다른 문제는, 스레드가 Blocking 상태가 되면, 원래 락을 획득하고 있던 스레드가 LeaveLock을 해도 블로킹된 스레드가
+다시 cpu를 획득하는데 시간이 걸린다는 것이다(cpu의 스케줄링에 따라).
+
+그래서 스레드를 Blocking 상태로 만들지 않고, 락을 획득하지 못해도 일정 시간동안 Running 상태에서 락을 획득하려고
+계속 시도를 하도록 만든 방식이 Spin lock이다.(락을 획득하려고 계속 스핀 한다는 뜻)
+특히 스레드의 상태 변화가 잦은(임계 영역에서의 cpu 소비시간이 짧은) 경우 스핀락이 굉장히 효율적일 수 있다.
+
+```cpp
+CRITICAL_SECTION criticalSection;
+InitializeCriticalSectionAndSpinCount(&criticalSection, 4000);
+```
+
+## SRWLock
 
 **1. 설명**
+
+윈도우 Slim Read/Write Lock. 
+
+**왜 Slim이고, 왜 CriticalSection보다 빠를까?**
+
+SRWLock도 Spin lock을 사용한다. Lock을 얻으려는 스레드는 SRWLock 구조체 내에 Ptr 변수의 내용을 검사한다.
+보기엔 비슷해보이는데 다른점은 YieldProcessor() 함수이다.
+Yield는 양보하다 라는 뜻이다. 프로세스가 계속 락을 획득하려고 atomic 연산을 수행하면서 커널을 괴롭히지 않고,
+스케줄링된 상태에서 잠시 기다리는 것이다.
+
 **2. 사용**
+
+Exclusive, Shared가 나뉘어져 있다.
+
+```cpp
+AcquireSRWLockExclusive();
+
+AcquireSRWLockShared();
+
+ReleaseSRWLockExclusive();
+
+ReleaseSRWLockShared();
+```
 
 ## std::atomic
 
