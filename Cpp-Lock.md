@@ -16,6 +16,8 @@ std::scoped_lock lock(mutex);
 
 ```
 
+**std::scoped_lock**
+
 RAII를 고려해서 std::scoped_lock을 사용하는 것이 좋다. 기존의 std::lock_guard는 std::scoped_lock으로 완전히
 대체할 수 있다.
 std::scoped_lock은 std::lock_guard의 superior 버전으로, 여러개의 lock을 한번에 걸 수 있다.
@@ -23,6 +25,8 @@ std::scoped_lock은 std::lock_guard의 superior 버전으로, 여러개의 lock�
 ```cpp
 std::scoped_lock lock(mutex1, mutex2);
 ```
+
+**std::shared_mutex**
 
 std::mutex의 Read/Write 버전으로, std::shared_mutex가 있다. std::shared_mutex를 가지고
 shared_lock을 걸면 Read lock, unique_lock을 걸면 R/W lock을 걸 수 있다.
