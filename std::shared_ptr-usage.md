@@ -3,7 +3,7 @@
 by value - 올라감
 by ref, const by ref, move - 안올라감
 
-Reference Count의 증감은 atomic한 연산이기 때문에 증감할 때 lock을 건다.
+Reference Count의 증감은 atomic한 연산이어야 하기 때문에 증감할 때 lock을 건다.
 
 **std::shared_ptr의 ref count 증감 매크로**
 ```cpp
