@@ -138,7 +138,8 @@ binary search는 시간복잡도가 O(1) ~ O(logn)이다.
 기존의 map은 red black tree 구조이고, red black tree는 원소를 find하는데 tree의 depth에 비례해서 O(logn)이다.
 이 때문에 boost::flat_map의 find 속도가 빠른 것이다.
 
-그리고 메모리 사용 공간복잡도 면에서도 vector가 map보다 우수하다. 메모리에 연속적으로 할당되니까 지역성이 확보된다.
+그리고 메모리 사용 공간복잡도 면에서도 vector가 map보다 우수하다. 메모리에 연속적으로 할당되니까 캐시 지역성이 확보된다.
+(서치 속도보다 이게 클듯?)
 
 **단점**
 
