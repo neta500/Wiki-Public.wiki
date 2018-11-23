@@ -27,6 +27,45 @@ typeid는 해당 변수의 실제 타입을 검사하는 반면에, dynamic_cast
 
 dynamic_cast의 제대로된 활용처가 있을까 의문임
 
+### dynamic_cast vs static_cast
+
+downcast를 해야할 때, dynamic_cast는 느려서 static_cast를 쓴다. 물론 static_cast가 성공적으로 수행된다는 가정이 있어야 한다.
+(cast를 하기 전에 대상의 실제 타입이 downcast를 할 타입인 것이 확정적이어야 한다.)
+참고로 downcast에 static_cast를 쓰면 dynamic_cast를 쓰라고 권고해준다. ([cppcoreguidelines-pro-type-static-cast-downcast])
+
+그렇다면 dynamic_cast는 왜, 얼마나 느린걸까?
+우선 dynamic_cast는 C++ 의 RTTI를 이용한다. cast를 할 때 대상의 virtual table을 찾아, 실제로 캐스팅을 할 수 있는지 확인한다.
+부가적인 작업이 필요하므로 그만큼 느려질텐데, 얼마나 느린지 비교를 해보자.
+
+```cpp
+// Base : TestClass
+// Derived : TestClass2, TestClass2_1, TestClass2_2
+
+const auto start = std::chrono::system_clock::now();
+
+TestClass* testClassDerived = new TestClass2();
+
+// dynamic_cast
+for(auto i = 0; i < 1000000000; ++i)
+{
+	const auto casted = dynamic_cast<TestClass2*>(testClassDerived);
+}
+
+// static_cast
+for(auto i = 0; i < 1000000; ++i)
+{
+	const auto casted = static_cast<TestClass2*>(testClassDerived);
+}
+
+const auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>
+	(std::chrono::system_clock::now() - start);
+
+// result
+dynamic_cast : 26309 msec
+static_cast : 2013 msec
+
+// 속도차이 실화?
+```
 
 # 타입 비교
 
