@@ -48,13 +48,13 @@ TestClass* testClassDerived = new TestClass2();
 // dynamic_cast
 for(auto i = 0; i < 1000000000; ++i)
 {
-	const auto casted = dynamic_cast<TestClass2*>(testClassDerived);
+    const auto casted = dynamic_cast<TestClass2*>(testClassDerived);
 }
 
 // static_cast
 for(auto i = 0; i < 1000000; ++i)
 {
-	const auto casted = static_cast<TestClass2*>(testClassDerived);
+    const auto casted = static_cast<TestClass2*>(testClassDerived);
 }
 
 const auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>
