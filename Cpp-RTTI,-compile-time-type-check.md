@@ -52,7 +52,7 @@ for(auto i = 0; i < 1000000000; ++i)
 }
 
 // static_cast
-for(auto i = 0; i < 1000000; ++i)
+for(auto i = 0; i < 1000000000; ++i)
 {
     const auto casted = static_cast<TestClass2*>(testClassDerived);
 }
