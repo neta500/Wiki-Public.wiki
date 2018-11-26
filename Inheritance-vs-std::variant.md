@@ -4,7 +4,7 @@ c++ 17에 std::variant 가 추가됬다. variant는 '형식에 안전한 공용�
 
 개념만 보자면 'variant 클래스는 템플릿 인자 안의 클래스 중 한 가지 타입이 될 수 있다' 인데
 
-기존에 상속을 공부할 때 대표적으로 쓰였던 Animal Class를 variant로 구현해보자.
+기존에 상속을 공부할 때 많이 봤던 Animal Class를 variant로 구현해보자.
 
 ### 상속으로 구현한 기존의 Animal Class (Inheritance)
 
