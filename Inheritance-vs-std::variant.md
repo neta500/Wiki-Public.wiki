@@ -102,10 +102,10 @@ public:
     {
         for(auto& iter : _farm)
 	{
-		std::visit([](auto&& arg)
-		{
-			arg.Bark();
-		}, iter);
+	    std::visit([](auto&& arg)
+	    {
+		arg.Bark();
+	    }, iter);
 	}
     }
 
