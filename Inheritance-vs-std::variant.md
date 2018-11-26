@@ -116,3 +116,13 @@ public:
     }
 };
 ```
+- Inheritance는 Dynamic allocation을 해야하고, virtual table을 참조하는 비용이 있어서 
+
+  std::variant가 훨씬 빠를거라 생각했는데 딱히 그런거도 아니다.(검색해보니 사람마다 테스트 결과랑 의견이 다름..)
+
+- 클래스를 확장하기에는 역시 Inheritance가 용이하다.
+
+- std::variant는 구성 요소를 참조할 때 std::visit + lambda를 써야 한다. 이거 좀 가독성이 별로다.
+
+
+
