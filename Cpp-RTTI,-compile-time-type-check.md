@@ -69,7 +69,7 @@ static_cast : 2013 msec
 
 dynamic_cast는 inheritance level에 따라 더 느려질 수 있다.
 
-# 타입 비교
+# Compile time template 타입 비교
 
 ## std::is_same
 
