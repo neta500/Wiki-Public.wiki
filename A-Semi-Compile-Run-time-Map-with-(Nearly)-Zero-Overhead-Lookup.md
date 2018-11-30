@@ -99,3 +99,10 @@ void foo()
 만약 `struct` tag가 다른 블록에서 정의 되더라도, `semi::static_map`은 원소를 공유하지 않게 된다.  
 
 `semi::static_map`의 원소는 프로그램이 종료될 때만 삭제된다. 더 일찍 삭제하고 싶으면 `clear` 함수를 호출하면 된다.  
+
+### Performance
+
+**find value by key 10000000 times**
+
+1. std::map `operator[]` : O(logn) - 55765 msec
+2. semi::static_map `get()` : O(1) - 18936 msec
