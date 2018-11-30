@@ -139,4 +139,130 @@ constexpr std::vector<int> odds = keep_if(begin(ints), end(ints), is_odd);
 - constexpr로 사용 가능한 std::allocator 제작
 - static storage를 위한 constexpr 객체 사용
 
+**THE FOLLOWING BECOMES VALID**  
+나중에는 이런것이 가능해질 것이다.
+
+```cpp
+constexpr auto square(int* first, int* last){
+  std::size_t N = last - first;
+  int* result = new int[N]; // NEW!
+  for(std::size_t i = 0; i != N; ++i, ++first){
+  result[i] = *first * *first;
+  }
+  return result;
+}
+
+constexpr void hello() {
+  int ints[] = {1,2,3,4,5};
+  int* squared = square(std::begin(ints), std::end(ints));
+  delete[] squared;
+}
+```
+컴파일 타임에 new와 delete를 한다. 이 스펙은 c++ 20에 추가될 것이다.
+
+**Make std::vector constexpr**
+std::vector에는 try-catch 구문이 포함되어있다. 그래서 try-catch를 constexpr로 만들어야 한다.
+(std::vector에 원소를 emplace할 때, capacity를 다쓴 경우 reallocate를 해야하는데 새로운 컨테이너를
+만들고 move할 때 try-catch가 걸려있음)  
+
+위 이슈는 P1002에서 다루고 있다.  
+
+template <class T, std::size_t Size>
+constexpr typename array<T, Size>::reference
+array<T, Size>::at(std::size_t n) {
+  if(n >= Size)
+    throw std::out_of_range("array::at"); // compile error here
+  return elements_[n];
+}
+
+아.. 컴파일 에러 훌륭해  
+
+**FUTURE constexpr ADDITIONS**  
+- std::string
+- std::map and std::unordered_map
+- std::optional / std::variant?
+- Math functions?
+
+**std::is_constant_evaluated()**  
+P0595에서 다루고 있다. 함수 이름대로 constexpr 취급을 할지 결정할 수 있다.
+
+```cpp
+constexpr int f() {
+  std::vector<int> v = {1,2,3};
+  v.clear();
+  return 0;
+}
+// std::is_constant_evaluated() true, no annotations
+constexpr int X = f(); 
+
+// std::is_constant_evaluated() false, normal runtime code
+int X = f();
+```
+constexpr 을 결정하는 방법은 이렇게 할 수도 있다. ( P1073 : constexpr! )  
+```cpp
+constexpr! int square(int x) {
+  return x*x;
+}
+
+constexpr int x = square(3); // OK
+
+int y= 3;
+int z = square(y); // ERROR : square(y) is not a constant expression
+```
+
+**REFLECTION IN C++**  
+C#에는 reflection이란게 있어서 런타임에 타입정보, 메타데이터를 가져오는 것이 가능하다.
+예를 들면 
+```csharp
+static void SetDefaultName(object myObject)
+    {
+        // Name이라는 속성이 있는지?
+        PropertyInfo pi = myObject.GetType().GetProperty("Name");
+
+        // 있으면 속성값 설정
+        if (pi != null)
+        {
+            pi.SetValue(myObject, "Lee", null);
+        }
+    }
+```
+
+이런게 가능하다. c++에서는 안될까?
+
+```cpp
+struct Foo{
+  int x;
+  int y;
+};
+
+constexpr auto members = ???; // Foo의 멤버변수들
+```
+
+이것에 대해서는 REFLECTION TS인 N4746에서 다루고 있다.
+
+**EXAMPLE: EXTRACTING MEMBERS**
+```cpp
+struct Foo {
+  int x;
+  long y;
+};
+
+using MetaFoo = reflexpr(Foo);
+using Members = std::reflect::get_data_members_t<MetaFoo>;
+
+using MetaX = std::reflect::get_element_t<0, Members>;
+constexpr bool is_public = std::reflect::is_public_v<MetaX>;
+
+using X = std::reflect::get_reflected_type_t<MetaX>; // x의 타입은 int
+```
+
+오..  
+추가로 reflection에 대한 기능들이 있다.
+- 타입 정의에 대한 source line/column 가져오기
+- 멤버 타입/enum 등 가져오기
+- type의 base class 가져오기
+- 변수가 static인지 constexpr인지 알아내기
+- base class의 property 알아내기 (virtual, public 등)
+
+
 
