@@ -88,5 +88,48 @@ c++에는 뭔가 작은 일을 지겹게 반복해야하는 코드를 작성해�
 위 코드같은 패턴은 여러분의 코드에 하나쯤은 있을 것이다. 직접 작성했던 매크로로 생성했던간에. 짜증난다.  
 compile-time programming은 빨래판처럼 거지같은 코드를 줄일 수 있다.  
 
-SOLVING THESE PROBLEMS USED TO BE A NERDY TOPIC
+**SOLVING THESE PROBLEMS USED TO BE A NERDY TOPIC**
+- The Reflection TS: wg21.link/n4746
+- Standard containers and constexpr: p0784
+- Making std::vector constexpr: p1004
+- Making <algorithm> constexpr: p0202
+- std::is_constant_evaluated(): p0595
+- constexpr! functions: p1073
+- Metaclasses: p0707
+- Value-based reflection: p0993
+- Calling virtual functions in constexpr: p1064
+- try-catch in constexpr: p1002
+
+C++ Standards Committee Papers  
+http://www.open-std.org/jtc1/sc22/wg21/docs/papers/
+
+**SO, WHAT'S THE PLAN?**
+1. Make (almost) all of C++ available in constexpr  
+2. Provide a constexpr API to query the compiler
+3. Provide a means for modifying the AST
+
+**STEP 1: EXPANDING constexpr**  
+중요한 자료구조 사용 및 로직 수행을 compile-time에 한다.
+
+constexpr은 c++ 11, 14, 17을 거쳐 많은 발전을 해왔지만, 아직 한계가 있다.
+- No allocations
+- No try-catch
+- No virtual calls
+- No reinterpret_cast
+이것들이 다 안된다. 특히 이것은 variable-size containers(동적 크기의 컨테이너)를 사용할 수 없다는 뜻이다.  
+```cpp
+template <typename Pred>
+constexpr auto keep_if(const int* it, const int* last, Pred pred)
+{
+  std::vector<int> result;
+  for(; it != last; ++it)
+  {
+    if(pred(*it)) result.push_back(*it);
+  }
+}
+
+constexpr int ints[] = {1,2,3,4,5,6};
+constexpr std::vector<int> odds = keep_if(begin(ints), end(ints), is_odd);
+// 이거 안된다.
+```
 
