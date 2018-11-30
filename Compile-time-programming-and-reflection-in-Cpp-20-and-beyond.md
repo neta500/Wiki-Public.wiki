@@ -264,5 +264,28 @@ using X = std::reflect::get_reflected_type_t<MetaX>; // x의 타입은 int
 - 변수가 static인지 constexpr인지 알아내기
 - base class의 property 알아내기 (virtual, public 등)
 
+**FINAL SYNTAX NOT SETTLED YET**  
+아직 결정되지는 않은 최종 문법
 
+```cpp
+struct Foo {
+  int x;
+  long y;
+}
 
+constexpr std::reflect::Record meta_foo = reflexpr(Foo);
+constexpr std::vector members = meta_foo.get_data_members();
+
+constexpr std::reflect::RecordMember meta_x = members[0];
+constexpr bool is_public = meta_x.is_public();
+constexpr std::reflect::Type x = meta_x.get_reflected_type();
+```
+
+**C++20**  
+- More constexpr: std::vector, std::string, std::map ..
+- <experimental/reflect> (syntax TBD)
+
+**C++23**
+- Even more constexpr
+- Some code injection mechanism
+- <reflect> based on constexpr
