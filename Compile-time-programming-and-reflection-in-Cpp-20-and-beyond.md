@@ -115,8 +115,9 @@ constexpr은 c++ 11, 14, 17을 거쳐 많은 발전을 해왔지만, 아직 한�
 - No allocations
 - No try-catch
 - No virtual calls
-- No reinterpret_cast
+- No reinterpret_cast  
 이것들이 다 안된다. 특히 이것은 variable-size containers(동적 크기의 컨테이너)를 사용할 수 없다는 뜻이다.  
+
 ```cpp
 template <typename Pred>
 constexpr auto keep_if(const int* it, const int* last, Pred pred)
