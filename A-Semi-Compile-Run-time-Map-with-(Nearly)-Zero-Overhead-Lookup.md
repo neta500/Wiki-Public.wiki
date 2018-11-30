@@ -18,16 +18,16 @@ semi::map<Key, Value>
 template <int> std::string map;
 ```
 
-- key : int, value : std::string 인 map
+- key : `int`, value : `std::string` 인 map
 - compile-time 검색(어디에 value가 저장되어있는지 compile-time에 알 수 있음) , run-time 값 저장 및 변경
 - key를 미리 알 필요 없음
 
 
 일반적으로, 연관 컨테이너는 key로부터 value를 찾는데 runtime overhead를 요구한다.   
 하지만, 만약 key를 compile-time에 알 수 있다면(예를 들면 key가 literal인 경우), 이 runtime overhead를 줄일 수 있다.  
-이것이 바로 semi::static_map, semi::map의 목적이다.
+이것이 바로 `semi::static_map`, `semi::map`의 목적이다.
 
-사실, C++ literal을 key로 semi::static_map을 사용할 때, value 검색은 거의 global variable에 접근하는 것과 같은 효율을 낸다.  
+사실, C++ literal을 key로 `semi::static_map`을 사용할 때, value 검색은 거의 global variable에 접근하는 것과 같은 효율을 낸다.  
 C++ literal을 key로 사용하는 한, 검색 시간은 상수 시간(constant)으로 유지되며, 컨테이너의 key의 수에 따라 증가하지 않는다.  
 
 ```cpp
