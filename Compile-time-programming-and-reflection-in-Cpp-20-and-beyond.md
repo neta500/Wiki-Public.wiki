@@ -160,7 +160,7 @@ constexpr void hello() {
 ```
 컴파일 타임에 new와 delete를 한다. 이 스펙은 c++ 20에 추가될 것이다.
 
-**Make std::vector constexpr**
+**Make std::vector constexpr**  
 std::vector에는 try-catch 구문이 포함되어있다. 그래서 try-catch를 constexpr로 만들어야 한다.
 (std::vector에 원소를 emplace할 때, capacity를 다쓴 경우 reallocate를 해야하는데 새로운 컨테이너를
 만들고 move할 때 try-catch가 걸려있음)  
