@@ -67,8 +67,8 @@ int main()
 }
 ```
 
-컨테이너는 매우 간단하고, 함수는 `get`, `erase`, `contains`, `clear` 밖에 없다. `get`은 `std::map`의 'try_emplace`처럼  
-생성자에게 전달할 파라미터를 취할 수도 있다.
+컨테이너는 매우 간단하고, 함수는 `get`, `erase`, `contains`, `clear` 밖에 없다. `get`은 `std::map`의   
+'try_emplace`처럼 생성자에게 전달할 파라미터를 취할 수도 있다.  
 
 ```cpp
 #define ID(x) []() constexpr { return x; }
