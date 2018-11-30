@@ -130,6 +130,13 @@ constexpr auto keep_if(const int* it, const int* last, Pred pred)
 
 constexpr int ints[] = {1,2,3,4,5,6};
 constexpr std::vector<int> odds = keep_if(begin(ints), end(ints), is_odd);
-// 이거 안된다.
+// 이거 안된다. vector의 allocate는 runtime에 이루어진다.
 ```
+위 keep_if를 구현하려면, 고정길이의 std::array를 사용해야한다.  
+
+그래서 P0784를 보면, More constexpr containers에 대한 내용이 있다.
+- constexpr에 대한 새로운 표현 가능
+- constexpr로 사용 가능한 std::allocator 제작
+- static storage를 위한 constexpr 객체 사용
+
 
