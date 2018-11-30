@@ -268,7 +268,7 @@ using X = std::reflect::get_reflected_type_t<MetaX>; // x의 타입은 int
 - base class의 property 알아내기 (virtual, public 등)
 
 **FINAL SYNTAX NOT SETTLED YET**  
-아직 결정되지는 않은 최종 문법
+아직 결정되지 않은 최종 문법
 
 ```cpp
 struct Foo {
