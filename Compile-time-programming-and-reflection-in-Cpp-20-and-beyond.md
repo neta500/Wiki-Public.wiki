@@ -168,6 +168,7 @@ std::vector에는 try-catch 구문이 포함되어있다. 그래서 try-catch를
 
 위 이슈는 P1002에서 다루고 있다.  
 
+```cpp
 template <class T, std::size_t Size>
 constexpr typename array<T, Size>::reference
 array<T, Size>::at(std::size_t n) {
@@ -175,6 +176,7 @@ array<T, Size>::at(std::size_t n) {
     throw std::out_of_range("array::at"); // compile error here
   return elements_[n];
 }
+```
 
 아.. 컴파일 에러 훌륭해  
 
