@@ -104,6 +104,6 @@ void foo()
 
 **find value by key 10000000 times**
 
-1. std::map `operator[]` : O(logn) - 55765 msec
+1. std::unordered_map `operator[]` : O(1) - 68192 msec
 2. semi::map `get()` : O(1) - 18936 msec
 3. semi::static_map 'get()' : O(1) - 16578 msec
