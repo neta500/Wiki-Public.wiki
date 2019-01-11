@@ -12,6 +12,15 @@ reserve(5)를 수행 후 push_back -> 6에 원소 삽입
 resize(5)를 수행 후 push_back -> 11에 원소 삽입  
 
 **EP23. 연관 컨테이너 대신에 정렬된 vector를 쓰는 것이 좋을 때가 있다.**  
+std::map은 red-black tree로 구현되어 있어 모든 연산(search, insert, delete)이 log(n)에 수행된다.  
+때문에 이 자료구조는 삽입, 삭제, 탐색이 임의대로 아무때나 이루어지는 상황에도 적절한 성능을 보여준다.  
+하지만 많은 어플리케이션들이 삽입, 삭제, 탐색을 무작위로 일으키지는 않는다.  
+보통 탐색이 가장 많고, 삽입과 삭제는 특수한 경우에 수행되고, 수행되는 타이밍이 정해져 있다.  
+때문에 탐색하는데 걸리는 시간을 최소화하기 위한 방법을 찾았는데 이것이 sorted vector이다.  
+
+sorted vector는 boost::flat_map으로 구현되어 있다.  
+왜 sorted vector가 std::map보다 search가 빠를까? binary search는 log(n)으로  
+red-black tree에서의 이진 탐색과 속도 차이가 없을텐데 말이다.  
 
 
 **EP24. map::operator[]나 map::insert는 효율 문제에 주의하여 선택하자.**  
