@@ -2,14 +2,14 @@
 Effective STL의 존재 의의.
 
 **EP14. reserve는 필요 없이 메모리가 재할당되는 것을 막아 준다.**  
-reserve와 resize의 차이를 확실히 알자.
-reserve : vector의 capacity를 늘린다. (메모리를 미리 잡아서 reallocation을 막을 수 있다.)
-resize : 실제 원소를 resize 크기만큼 집어넣는다. (-1인가 0인가)
+reserve와 resize의 차이를 확실히 알자.  
+reserve : vector의 capacity를 늘린다. (메모리를 미리 잡아서 reallocation을 막을 수 있다.)  
+resize : 실제 원소를 resize 크기만큼 집어넣는다. (-1인가 0인가)  
 
-각각의 함수를 수행한 후 push_back을 호출하면 어디에 원소가 삽입되는지 보면 명확하다.  
-현재 크기가 5인 vector에서,
-reserve(5)를 수행 후 push_back -> 6에 원소 삽입
-resize(5)를 수행 후 push_back -> 11에 원소 삽입
+각각의 함수를 수행한 후 push_back을 호출하면 어디에 원소가 삽입되는지 보면 명확하다.    
+현재 크기가 5인 vector에서,  
+reserve(5)를 수행 후 push_back -> 6에 원소 삽입  
+resize(5)를 수행 후 push_back -> 11에 원소 삽입  
 
 **EP23. 연관 컨테이너 대신에 정렬된 vector를 쓰는 것이 좋을 때가 있다.**  
 
