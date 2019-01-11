@@ -53,9 +53,18 @@ insert는 map에 key,value가 없는 경우에만 add를 한다.
 move semantics로 인해 차이가 없어졌다. 아무거나 쓰자.
 
 **EP37. 범위 내의 데이터 값을 요약하거나 더하는 데에는 accumulate나 for_each를 사용하자.**
+벡터 범위 내의 값을 모두 곱한 결과를 구하기  
+```cpp
+const auto result = std::accumulate(vec.begin(), vec.end(), 1.0, std::multiplies<float>());
+```
 
-**EP39. 술어 구문은 순수 함수로 만들자.**
+**EP39. 술어 구문(predicate)은 순수 함수(pure function)로 만들자.**
+predicate : bool 값을 리턴하거나 내부적으로 bool로 변환될 수 있는 함수.  
+보통 STL 알고리즘의 매개변수로 넘겨지는 경우가 많음.
+
+pure function : 수행 결과가 매개변수에 의해서만 달라지는 함수.
 
 **EP45. count, find, binary_search, lower_bound, upper_bound, 그리고 equal_range를 제대로 파악해 두자.**
 
 **EP50. STL 관련 웹 사이트와 친구하자.**
+***
