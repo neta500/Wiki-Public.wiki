@@ -5,7 +5,7 @@
 그 방법 중 하나가 Return Value Optimization(RVO) 이다.
 
 ## Return Value Optimization (RVO) //  
-   Named Return Value Optimization (NRVO)  
+## Named Return Value Optimization (NRVO)  
 
 Copy Elision의 방법 중 하나이다. 
 
