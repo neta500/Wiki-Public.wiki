@@ -91,7 +91,7 @@ int main()
 ```
 마찬가지로 임시객체를 생성해서 넘기는 경우에도 Copy Elision이 적용되어 불필요한 복사를 막아준다.  
 
-@@ C++17 Guaranteed Copy Ellision
+## C++17 Guaranteed Copy Ellision
 
 C++17 이전에는 copy, move constructor가 delete된 객체에 대해서는 Copy Elision이 동작하지 않았다.  
 
